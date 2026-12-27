@@ -12,7 +12,7 @@ python3 -B prepare.py ../raw ../analysis
 cd ../analysis
 ```
 
-Use --xlsx-python with prepare.py if openpyxl is in another interpreter. In this guide, run the remaining commands from the new analysis folder. Only the first fetch and preparation commands run from the distribution. The synthetic example can also be checked directly from the unprepared distribution with Python's standard library.
+Use --xlsx-python with prepare.py if openpyxl is in another interpreter. In this guide, run the remaining commands from the new analysis folder. Run the fetch and preparation commands from the distribution. The synthetic example can also be checked directly from the unprepared distribution with Python's standard library.
 
 ```sh
 python3 -B helpers/fraction_curve.py
@@ -65,7 +65,7 @@ In `whole/cert`, folders ending in full and inject contain whole-date permutatio
 
 ## 2. Original public inputs and literal checks
 
-The raw files are not bundled. Use the sibling directory `../raw`. Only the optional fetch command below requests public data. It never uploads the manuscript. Hash checks run before extraction. With matching files already present the command checks their hashes locally.
+The raw files are not bundled. Use the sibling directory `../raw`. Only the optional fetch command at the start of this guide requests public data. It never uploads the manuscript. Hash checks run before extraction. With matching files already present the command checks their hashes locally.
 
 | Local input | Public version | SHA-256 |
 |---|---|---|
