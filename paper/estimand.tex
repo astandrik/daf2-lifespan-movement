@@ -1,0 +1,25 @@
+\page{What can be paired?}\label{sec:score}
+An animal supplies two dates in days, lifespan $T$ and the end of vigorous movement $V$. In each archive the \daf\ arm has later average dates on both measures. How much do we need to know about which dates belong together to guarantee a positive balance against controls?
+
+\topic{Two operations}
+A \emph{link} joins $T$ and $V$ inside a group. A recorded pair satisfies $0\le V\le T$. Let $P,Q$ be the resulting finite laws for mutants $X$ and controls $Y$. A \emph{match} compares a mutant with a control. A balanced match table $\pi\in\Pi(P,Q)$ preserves both vector laws. With $n$ and $m$ equally weighted animals the row and column sums are $1/n$ and $1/m$. A row may have several partners. Its two dates always travel together.
+
+\topic{What counts as a gain}
+Let $G_k$ be finite, nondecreasing and strictly above the identity on $[0,\infty)$ for $k=T,V$. Later is favorable. Set
+\begin{equation}\label{eq:sign}
+ s_k=\ind\{x_k\ge G_k(y_k)\}-\ind\{y_k\ge G_k(x_k)\}.
+\end{equation}
+We use $G_k(u)=\max(u+1,1.10u)$ unless specified. Equality qualifies. At a zero earlier date the one-day floor decides. These margins are illustrative. Put $c(x,y)=\min(s_T,s_V)$. A gain and a loss count as a loss. A gain and a tie give zero. The probability of a double win less that of any loss has lower bound
+\begin{equation}\label{eq:B}
+ B(P,Q)=\min_{\pi\in\Pi(P,Q)}\EE_\pi c(X,Y).
+\end{equation}
+A positive $B$ forces a surplus in every table. A negative $B$ allows at least one deficit. The product $P\otimes Q$ compares all pairs~\cite{buyse}.
+
+\topic{When identifiers are hidden}
+For a nonempty compact family $\mathcal L$ of within-group links on the finite list grids the two endpoints are
+\[
+ \min_{(P,Q)\in\mathcal L}\min_{\pi\in\Pi(P,Q)}\EE_\pi c
+ \quad\text{and}\quad
+ \max_{(P,Q)\in\mathcal L}\min_{\pi\in\Pi(P,Q)}\EE_\pi c.
+\]
+Even the second retains a minimum. In Statzer every linkage admits some deficit, although the recorded product has a surplus. Hiding links is an information experiment. We do not assume the source identifiers are wrong.

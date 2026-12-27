@@ -1,0 +1,30 @@
+\page{Checking the selection boundary}\label{app:lottery}
+The files under \texttt{cap/cert} have the same source-row convention as in Section~\ref{sec:witness}. Folders \texttt{low} and \texttt{mid} correspond to links A and B. Each holds one \texttt{links.csv} and two endpoint tables. Folder \texttt{low} also contains \texttt{keep1130.csv}. Columns without entries have zero weight. The three additional tables for fixed subsets under unknown links have the following totals.
+\medskip
+{\tbl\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrrrr}\toprule
+$q$ & Row sum & Used column sum & $\sum s_T$ & $\sum s_V$ & $\sum c$\\\midrule
+\rows{subsets}
+\bottomrule\end{tabular}\par}
+\smallskip
+\noindent{\small Sum of weights equals 768 times the row sum and $q$ times the used column sum. Every retained control has this same column sum.}
+
+\topic{A sharper bound under uniform sampling}
+The expectation of a matched table under equal inclusion has balanced margins. This averaging argument is familiar in minibatch transport~\cite{fatras}. To strengthen it, keep the balanced lifespan and joint prices in Appendix~\ref{sec:counts} and choose among three scalar movement price bounds \emph{after} seeing the subset. For each, the sum before division by $n$ is $A+B-n+\#J_{\rm drawn}+\#H_{\rm drawn}-2n$, with $n=768$.
+
+\medskip
+{\tbl\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrr}\toprule
+Cut & $a$ in days & $b$ in days & $A$ & $B$ & $\#J$ & $\#H$\\\midrule
+Lower & 25.057789 & 30.261678 & 567 & 454 & 801 & 1009\\
+Main & 25.407454 & 30.682789 & 562 & 439 & 816 & 1027\\
+Upper & 26.261678 & 31.740787 & 546 & 408 & 860 & 1046\\
+\bottomrule\end{tabular}\par}
+\medskip
+All six control sets are prefixes in movement order. Relative to the main bound the alternatives change the total by $20-i$ and $j-47$. Here $i$ counts draws in the two removed bands of total size 33 and $j$ in the two added bands of total size 63. The bands are disjoint since $860<1009$. This gives an expected improvement in the movement total of at least
+\[
+ \Delta=\frac{\displaystyle\sum_{i=0}^{33}\sum_{j=0}^{63}
+ \binom{33}{i}\binom{63}{j}\binom{1035}{768-i-j}\max(0,20-i,j-47)}
+ {\displaystyle\binom{1131}{768}} .
+\]
+The argument holds for every fixed pair of permutations. Exact integer sums give $0.44189548<\Delta<0.44189549$. Thus $100[C_{\rm S}(\lambda)+\lambda\Delta/1536]>0.01052$ at $\lambda=0.923$. This gain over the balanced bound concerns expected scores, with no independence assumptions on worms.

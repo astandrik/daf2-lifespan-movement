@@ -1,0 +1,40 @@
+\page{Two archives of daf-2 worms}\label{sec:data}
+We reanalyze the published \daf\ contrasts with the wild-type comparison used in each source. The records already contain both dates for the complete cases. Removing links is an experiment with information loss. We selected this sign contrast after also screening \textit{eat-2} and \textit{glp-1}. We did not pool studies.
+
+\topic{Oswal et al.~\cite{oswal} (O)}
+We use the \texttt{daf2\_age1\_25C} experiment, groups \texttt{QZ120} and \texttt{wildtype live 25}. The paper identifies QZ120 as \daf. The article's Methods group Figure 3 with experiments at $20^\circ$C on UV-inactivated food. The article's Table~1 and the metadata~\cite{metadata} label both groups as live food at $25^\circ$C. We cannot reconcile the two. We take \texttt{slow\_age} as the end of vigorous movement and \texttt{expansion} as the morphological death marker. Both depend on the imaging and annotation system. All rows in these two groups have an event and no censor flag. This does not recover a denominator before inclusion in the file.
+
+We retain all 15 zero movement dates. Group counts agree with Figure 3A. The figure code~\cite{metadata} handles nonpositive values during plate adjustment. The diagnostic script~\cite{odata} drops zeros before device adjustment. Dropping them matches the article's Table 1 counts. Counts alone do not identify plotted animals. We use raw dates in both masks.
+
+\topic{Statzer et al.~\cite{statzer} (S)}
+We use the \texttt{e1368} (DR1572) and N2 rows of Table S1. Here the reported condition was $15^\circ$C with heat-killed food. The dates describe the end of fast movement and irreversible lack of movement. The latter differs from the expansion marker. The main experiment used a 30-minute scan schedule. We use the \texttt{Lifespan} and \texttt{Healthspan} fields of \texttt{Raw lifespan (incomplete incl)}. The two raw sheets agree on the unflagged records. We keep each archive's time origin.
+
+\tagtable{flow}{Which records enter the main comparison}
+{\tbl\begin{tabular}{llrrrrr}\toprule
+Archive & Group & Listed & Flagged & Missing $V$\rlap{$^{*}$} & Complete & $V=0$\\\midrule
+\rows{flow}
+\bottomrule\end{tabular}\par}
+\smallskip
+{\small\noindent $^{*}$Among unflagged rows. In S we use \texttt{Censored}, not \texttt{Excluded} (all zero) or equality of dates. Complete cases cover 52.1\% and 63.4\% of the S lists. Each has unit frequency and $0\le V\le T$.}
+
+\subpage{The signs are visible before linking}
+Within each archive we assign equal mass to every complete record in its own group. In O the differences in mean lifespan and vigorous time are $+5.53$ and $+4.58$ days. In S they are $+11.40$ and $+8.22$ days. Every one of these means ignores the pairing. The same four lists also tell us something much stronger about~\eqref{eq:B}.
+
+\tagtable{results}{What can be inferred from the dates}
+{\tbl\begin{tabular}{lrr}\toprule
+Quantity & Oswal & Statzer\\ \midrule
+\rows{contrasts}
+\bottomrule\end{tabular}\par}
+\smallskip
+{\small\noindent Net balances are in percentage points. $W_0$ is a percentage of matched mass. The last two rows give the range of the minimum net balance over the indicated internal links.}
+
+\topic{A short proof for these data}
+Write $b_k$ for the minimum of the single sign $s_k$ over matches of that coordinate alone. Both signs lie in $[-1,1]$. For every possible linkage,
+\begin{equation}\label{eq:squeeze}
+ b_T+b_V-1 \le B(P,Q) \le \min(b_T,b_V).
+\end{equation}
+The first bound follows pointwise from $\min(s_T,s_V)\ge s_T+s_V-1$. For the second, lift a minimizing table for one date by drawing the other date in each arm from its conditional law. This preserves both vector marginals, and the minimum score cannot exceed the chosen sign.
+
+In O, the left side is $29491/138769>0$. In S the movement term gives $B\le -19423/289536<0$. Every linkage admits a deficit, even though the recorded product score is $+37.19$ points. The difference in signs therefore survives even arbitrary relinking. Formula~\eqref{eq:squeeze} is sufficient for this conclusion. The more detailed calculation tells us how much the identifiers add. For instance the chronological lower bound in O rises from $34.24$ to $37.44$ points if each plate is retained and to $47.38$ with all links retained.
+
+The upper equality in~\eqref{eq:squeeze} is special. Against the single control $(6,2)$ take two equally weighted mutant rows $(5,2),(7,2)$. Each separate minimum is zero, yet the joint minimum is $-1/2$ under every internal linkage.

@@ -1,0 +1,28 @@
+\page{The threshold with whole records}\label{sec:chrono}
+Consider the four complete lists in each archive separately. Distinguish tied dates by their original row keys. In each arm $\sigma$ or $\tau$ assigns one listed $V$ to every $T$, uses each $V$ once and respects $V\le T$. Choose these links \emph{once}. For $n\le m$ write $g_{ij}=c_\lambda(x_i^\sigma,y_j^\tau)$ with score~\eqref{eq:mix}.
+
+\topic{Balanced comparison}
+Keep the empirical mass of every animal. The minimum is
+\[
+ C^{\rm perm}(\lambda)=\min_{\sigma,\tau}
+ \min_{\substack{\pi\ge0,\ \sum_j\pi_{ij}=1/n\\\sum_i\pi_{ij}=1/m}}
+ \sum_{ij}\pi_{ij}g_{ij}.
+\]
+Write $C^{\rm split}$ for the relaxation allowing the internal links themselves to be divided. Equivalently, minimize over joint laws of all four dates with the four list marginals and both order constraints. Section~\ref{sec:rounds} realizes the balanced optimum in rounds of whole matches.
+
+\topic{One round with adverse selection}
+Let $I(\lambda)=\min_{\sigma,\tau}\min_{\rho}\sum_i g_{i,\rho(i)}/n$ over injections $\rho$ from mutants to controls. All $m$ control pairs must be legal. The optimizer can omit $m-n$ controls. When $m>n$ one bijection cannot represent both full empirical laws.
+
+\begin{theorem}[Simultaneous attainment on the complete lists]\label{th:whole}
+In both archives $C^{\rm perm}(\lambda)=C^{\rm split}(\lambda)$ for every $0\le\lambda\le1$. For each row below a single pair of permutations and match table attains all three minimum totals. The claim uses the microday lists in Appendix~\ref{app:replay}.
+\end{theorem}
+
+\tagtable{totals}{Sharp totals over matched units}
+{\tbl\begin{tabular}{llrrrr}
+\toprule
+Study & Comparison & $N$ & $\sum s_T$ & $\sum s_V$ & $\sum c$\\\midrule
+\rows{totals}
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\noindent{\small $N=\operatorname{lcm}(n,m)$ for balance and $N=n$ for one round. S has $768$ mutants and $1{,}131$ controls, O has $906$ and $919$. The proof gives lower bounds in Section~\ref{sec:bounds} and attaining tables in Section~\ref{sec:witness}.}

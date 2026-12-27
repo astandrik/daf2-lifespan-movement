@@ -1,0 +1,42 @@
+\page{Finding and checking a common chronological plan}\label{app:cells}
+Here we fix only the four complete date lists and require $V\le T$ in each arm. The minimum and mean rules can have incompatible optimal couplings. We therefore search for a plan rather than infer its existence from separate bounds.
+
+\topic{Nine subproblems with shared margins}
+Partition the mass by the actual sign pair $(s_T,s_V)$. For each of the nine classes keep four submarginal CDFs, nondecreasing and nonnegative, with the same final mass in the class. Require their sums over classes to equal the four input CDFs. Impose each order or sign test within its own class.
+
+Orient each inequality so that, given one coordinate $H=z$, the other coordinate $L$ must lie in an initial segment. Its last allowed value $u(z)$ is nondecreasing in $z$. Use a strict cut whenever a win has to be excluded. Then impose
+\begin{equation}\label{eq:band}
+ F_H(z)\le F_L(u(z)),
+\end{equation}
+with a zero right side if the allowed set is empty. For example, $s_T=-1$ requires $G_T(T_X)\le T_Y$, so $u(z)$ is the last $T_X$ with $G_T(T_X)\le z$. The zero sign imposes strict nonwins in both directions.
+
+Necessity follows from inclusion of events. Conversely give all four submarginals within a positive class a single common quantile index in the interval from zero to the class mass. Whenever $H=z$ at that index, the index is at most $F_H(z)$, hence at most $F_L(u(z))$. Thus $L\le u(z)$ there. All comparisons hold simultaneously. Summing the nine couplings proves exactness. The objective is linear in class masses, so this construction also works for a nonmonotone table on signs. There is a linear number of variables and inequalities in the combined support size for two dates. This count gives no runtime or integer guarantee.
+
+This uses disjunctive formulations~\cite{balas} and order polytopes~\cite{stanley}. More directly, Natarajan et al.~\cite{natarajan} obtain a mixture of conditionally comonotone laws. Encode a CDF event by a bit. An implication $p\le q$ is enforced by zero expected violation $p(1-q)$, a submodular function. For each sign pair take its negative score minus a penalty for every class violation, with penalty larger than the score range. Their maximum equals the negative cost under the common constraints. The quadratic cross terms are nonnegative, as required by their Theorem~4.3. See also Bach~\cite{bach}. We use a sparse specialization and check the empirical plans directly.
+
+\subpage{A second witness on a finer grid}
+The search at $\lambda=0.9$ returned a common optimum in each archive. The older divisible plan below uses the normalized dates. It is distinct from the permutations in Theorem~\ref{th:whole}. Reading literal XML values moves three occupied S cells to different sign classes. Exchanging the control movement date on those cells with an equal mass from a fourth cell restores the sign totals, preserves chronology and leaves all four lists unchanged. The exchanged mass is $512/579072$. The sole scalar discrepancy raises the score, so the earlier lower bounds still hold. The supplied decimal check verifies the repair. All three S zeros survive.
+
+\input{tables/scales}
+\tagtable{witness}{An illustrative fractional optimum on the microday grid}
+{\tbl\begin{tabular}{c rrr rrr}\toprule
+&\multicolumn{3}{c}{Oswal, denominator \denO}&\multicolumn{3}{c}{Statzer, denominator \denS}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$s_T\backslash s_V$ & $-1$ & $0$ & $1$ & $-1$ & $0$ & $1$\\\midrule
+\rows{classes}
+\bottomrule\end{tabular}\par}
+\smallskip
+{\small\noindent Entries count units of matched mass in the saved four-date plans. Different optima can have different class counts. Totals alone would not verify chronology.}
+
+\topic{The literal decimal repair}
+The reference movement sign for S rows 5252 and 4 of the inclusive sheet changes from loss to tie. The stored dates are $9.3104750000000003$ and $10.310475$ days. The recorded lifespan comparison still loses. Within-arm feasibility is unchanged. For the older plan, use zero-based indices on the sorted distinct $T_X,V_X,T_Y,V_Y$ supports. Exchange the last coordinate of each of
+\[
+ (150,0,484,20),\quad (157,0,497,20),\quad (157,0,513,20)
+\]
+with that of $(257,494,845,280)$ on respectively 214, 270 and 28 units. The donor has 1,024. Every changed cell returns to its original class, with all four projections preserved.
+
+\topic{Scope of the precision check}
+The eight whole-record tables for Theorem~\ref{th:whole} and all eleven for Section~\ref{sec:cap} pass directly on the literal dates. Timing contacts and censoring analyses use microdays.
+
+\topic{A different repair for recorded pairs}
+The saved recorded-zero plan rises to $6157/16656991$ on the literal dates. In each of the four interval plans, the positive-weight knots and the root plan, move 256 units from \emph{each} of $(5252,4),(6342,1771)$ to \emph{each} of $(5252,1771),(6342,4)$, using source rows. This preserves both margins and restores the two old sign pairs $(-1,-1),(1,1)$. Lower prices remain feasible. The free plan already attains totals $(43430,-19423,-265529)$ on 289,536 units. The independent check is \texttt{helpers/recorded\_xml.py}.

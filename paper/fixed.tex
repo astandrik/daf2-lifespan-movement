@@ -1,0 +1,25 @@
+\subpage{What the recorded pairs protect}\label{sec:actual}
+The preceding bound allows the optimizer to choose both permutations before any random assignment. What if the links must be the ones recorded by Statzer et al.? Keep the same complete samples and use the mean of the signs, $\lambda=1$.
+
+\begin{corollary}[Recorded links and the first possible deficit]\label{cor:records}
+With the recorded pairs fixed, the minimum expected mean-rule score is positive for $p_0\le p<580/741$, zero at $580/741$ and negative above it through $p=1$. With equal weights on a retained control subset, the guarantee withstands any 149 omissions. Some 150 omissions give a deficit.
+\end{corollary}
+\begin{proof}
+The file \texttt{cap/observed/prices.csv} gives two vectors satisfying $u_i+v_j\le s_T+s_V$ on all $768\cdot1131$ pairs, with $v_j\le0$ and sums $580,-741$. The lower bound for the expected score is
+\[
+                  \frac{580-741p}{1536}.
+\]
+The tables in the same directory attain this bound at the indicated caps. The upper two rows concern the cap alone. The lower two rows give fixed subsets with all used columns at their caps.
+
+\tagtable{actual}{Certificates with recorded pairs, before division by twice the mass}
+{\tbl\begin{tabular}{lrrrr}
+\toprule
+File stem & $p$ & Row sum & Column cap & $\sum(s_T+s_V)$\\\midrule
+\rows{observed}
+\bottomrule
+\end{tabular}\par}
+\medskip
+Above $580/741$ mix the zero lottery with the negative recorded injection in Section~\ref{sec:witness} in proportions interpolating the cap. For subsets, $768/982<580/741<768/981$. The last two rows yield $59/188544$ and $-1/13952$ respectively.
+\end{proof}
+
+\noindent At $p=88/115$ the recorded minimum is still $373/44160>0$. The two worst-case omission budgets therefore differ by 22 records at full mean weight. For the four subset sizes bordering the two mean-rule thresholds the examples omit original rows by increasing $T$, breaking ties by $V$ and then by source line on the microday grid. This is a worst-case sensitivity calculation for known dates. It does not describe why records are actually missing.

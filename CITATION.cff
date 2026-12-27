@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite this software version for the computation and the accompanying article for the scientific results."
+type: software
+title: "Whole-record matching bounds for lifespan and movement in daf-2 worms"
+authors:
+  - family-names: Standrik
+    given-names: Anton
+    orcid: "https://orcid.org/0009-0004-3091-4951"
+version: "1.0.0"
+date-released: "2026-12-27"
+repository-code: "https://github.com/astandrik/daf2-lifespan-movement"
+license: MIT
+keywords:
+  - partial identification
+  - optimal transport
+  - longevity
+  - concordance
+  - whole-record matching
+  - Lean
+doi: "10.5281/zenodo.25696474"

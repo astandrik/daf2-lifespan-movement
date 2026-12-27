@@ -1,0 +1,54 @@
+\page{A flow for ordered dates in both arms}\label{sec:flow}
+The sorting argument in Section~\ref{sec:extrema} uses the scoring rule. A different construction calculates the lowest possible $B$ even for
+\begin{equation}\label{eq:arbitrary}
+ c(x,y)=\min\{c_T(t,t'),c_V(v,v')\}
+\end{equation}
+with arbitrary finite real tables, including nonmonotone ones. Each arm may have its own blocks of linked lists, of any positive masses. An observed pair can be a block of size one. Each block is assumed feasible under $V\le T$. Across arms every pair is allowed.
+
+Label a cross-arm match by a coordinate that sets its cost, breaking ties arbitrarily. We first forget the other date. The question is when a proposed selection of dates can be completed to lawful records.
+
+\begin{lemma}[Completion within a block]\label{lem:select}
+Let the two lists in one block have subdistributions $\mu_T,\mu_V$ of total mass $w$ each. Write $F_k(z)=\mu_k((-\infty,z])$. Proposed selected subdistributions $r_k$ with $0\le r_k\le\mu_k$ and $|r_T|+|r_V|=w$ can be completed exactly when
+\begin{equation}\label{eq:prefix}
+ F_T(z)\ \le\ (r_T+r_V)((-\infty,z])\ \le\ F_V(z)
+ \quad\text{for all } z.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The selected date lies between $V$ and $T$. Conversely, for matches labelled $T$ couple the unselected $\mu_V-r_V$ to $r_T$ by equal quantiles. For those labelled $V$ couple $r_V$ to $\mu_T-r_T$ in the same way. The masses agree in each task and the right and left inequalities in~\eqref{eq:prefix} respectively ensure the required orders. Empty tasks require no coupling.
+\end{proof}
+\panel{prefix}{One block with three dates}{Lists are $T=(2,3,3)$ and $V=(1,1,2)$. Horizontal labels are bounds on flow continuing toward smaller dates. Each downward arc is labelled by its capacity. The selected mass over all exits is one.}
+
+\subpage{Optimization and reconstruction}
+\begin{theorem}[A single minimum-cost flow]\label{th:flow}
+For~\eqref{eq:arbitrary} the minimum over all legal internal links and all cross-arm couplings equals the value of the network below. If every listed mass is a multiple of $1/M$, there is a joint optimum on that same grid. After replication the $M$ mass units admit permutations. This need not keep the copies of one original row together.
+\end{theorem}
+\begin{proof}
+In each block of the first arm sort the distinct dates $z_1<\dots<z_h$ across both lists. Supply $w$ at node $h$. For $j<h$, give the arc from $j+1$ to $j$ lower and upper capacities $F_T(z_j), F_V(z_j)$. A flow through that arc must leave at dates at most $z_j$. From each date allow exits to pooled nodes $(k,z_j)$ in that arm with capacities $\mu_k(\{z_j\})$. Reverse the construction for the opposite arm with withdrawals $w$. Between pooled nodes allow any arc with the same endpoint label on both sides at cost $c_k$ and capacity one. All other arcs are free.
+
+Labelling each matched pair by a minimizing endpoint projects any joint plan to a flow of the same cost by Lemma~\ref{lem:select}. Conversely, resolve a flow into paths. A path records the two selected dates, their common label and both blocks. In each block the lemma supplies conditional distributions of the missing dates given the selected date and label. Fill these in at each end of the paths. The true minimum of the two scores can only reduce the charged cost. The two comparisons imply equality of optimum values.
+
+After scaling by $M$ the network has integer supplies and bounds, so integral flow optimality applies~\cite{lee}. Decompose an integer optimum into unit paths. At either end, attach the unused endpoint copies by the two ordered completions in the lemma. Each copy is used once. This gives the asserted permutation witness even when the two unreplicated arms differ in size.
+\end{proof}
+
+\topic{Sparse implementation}
+For our score each row decreases in steps through a subset of $1,0,-1$ as the opponent date increases. Put a forward chain on sorted opponent dates for each endpoint with free exits. Connect each row to the start of every nonempty constant interval at its price. Reaching a later interval at an earlier price cannot underpay. The correct price is always available. The graph size is linear in the listed dates after sorting.
+
+\subpage{A boundary and a reduction}\label{sec:nonprefix}
+\topic{Individual exclusions can destroy integrality}
+Theorem~\ref{th:flow} allows every chronological link inside each block. Suppose instead that three first-arm records have $T=(4,5,5.5)$ and $V=(1,2,3)$, and the only permitted edges are the union of the two matchings
+\[
+ L=(1,3,2),\qquad R=(2,1,3),
+\]
+listing $V$ in increasing $T$ order. In the other arm fix two records $(5,2)$ and one $(6,3)$. Retain the reference score.
+
+The union is a six-cycle. Its only integral linkages are $L,R$. In $L$ only $(4,1)$ can lose to a small control. In $R$ the row $(5.5,3)$ cannot lose. Both minima are $-2/3$. Fractionally, the cycle forces a common weight $\lambda$ on $L$ and $1-\lambda$ on $R$. In units of three records at most $2-\lambda$ can lose to the two small controls. At most $2+\lambda$ can lose overall because of the last row in $R$. The number of losses is thus bounded by $\min(3-\lambda,2+\lambda)\le 5/2$.
+
+With half of each linkage, double the counts. Match $(4,1)$ from $L$ and all rows of $R$ to the four small controls. Give the remaining two rows of $L$ to the two large controls. There are five losses and one tie. Thus $-5/6$ is exact. Replacing $5.5$ by $6$ would turn the tie into a win.
+
+\topic{If even chronology is dropped}
+For any number $d\ge1$ of outcomes let $b_k$ be the minimum mean of the single sign $s_k$ and $\ell_k$ its maximum probability of loss. With all $2d$ univariate marginals fixed and links otherwise unrestricted, the lowest mean of the minimum sign equals
+\begin{equation}\label{eq:scalar}
+ \max\left\{-1,\ -\sum_k\ell_k,\ \sum_k b_k-d+1\right\}.
+\end{equation}
+The counts need not agree across arms. Appendix~\ref{app:free} derives this as a corollary of the earlier partial-transport formula~\cite{joint}. The identity concerns only the lower endpoint. The largest minimum need not equal $\min_k b_k$, although that upper bound is attained in both archives here.

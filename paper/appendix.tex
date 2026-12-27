@@ -1,0 +1,103 @@
+\page{Witnesses and duality}\label{app:cuts}
+\topic{Realizing all cuts in Theorem~\ref{th:drop}}
+Use one coordinate with its own strictly increasing function $G$.
+We construct $N$ levels of goodness for the changing arm. For each cut $1\le r<N$ one opposing value gives the desired low sign on levels $1,\ldots,r$ and $+1$ on the rest.
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Low sign $-1$, changing $X$. Pick $x_1$ and put $x_{k+1}=G(G(x_k))$. Use $y=G(x_r)$. For $k\le r$ one has $y\ge G(x_k)$, and for $k>r$ one has $x_k\ge G(y)$.
+\item Low sign $-1$, changing $Y$. Start at $y_N$ and put $y_k=G(G(y_{k+1}))$ backwards. Use $x=G(y_{r+1})$. Early levels have $y_k\ge G(x)$ and late ones $x\ge G(y_k)$.
+\item Low sign zero. Choose $s_1<\cdots<s_N<G(s_1)$. For changing $X$ set $x_k=G(s_k)$ and $y=s_{r+1}$. The early levels satisfy $y<x_k<G(y)$, and all later levels win. For changing $Y$ set $y_k=s_{N+1-k}$ and $x=G(y_{r+1})$. For $k\le r$, $y_k<x<G(y_k)$, and later levels win.
+\end{itemize}
+Do this for $V$ first, then start the $T$ construction above all movement dates on either side. This ensures chronology no matter how the ranks are combined. A sufficiently large constant opposing pair $(M,M)$ forces two losses for changing $X$ and two wins for changing $Y$. If $D=0$ or every block has size one, unchanged links give equality.
+
+\topic{The step threshold in Section~\ref{sec:example}}
+For a changing mutant arm use as many row pairs $(3,2),(4,1)$ per block as possible. Change each pair to $(3,1),(4,2)$. Use $(4,2)$ as any odd leftover and the control $(3,1)$ throughout. Each exchange removes one success. For a changing control arm use the same exchanges, $(3,1)$ as the odd leftover and the mutant $(4,2)$ throughout. Again each exchange removes exactly one success.
+
+\subpage{Why integer prices suffice for the four rectangles}\label{app:dual}
+Take a minimizing cross-arm table, whose existence follows by compactness. Form a graph with arcs $y\to x$ of length $c(x,y)$ for every cell and the reverse arc of length $-c(x,y)$ wherever the table is positive. A negative simple cycle would improve the table by moving a sufficiently small common mass, preserving all row and column totals. Thus there is no negative cycle. Add a source with zero-length arcs to every vertex. Shortest distances $d$ exist and are integral because the lengths are integral. Then $u(x)=d(x)$ and $v(y)=-d(y)$ satisfy $u+v\le c$, with equality on every used cell. This also proves dual attainment with real distances for real costs.
+
+\topic{Counts behind the certificates}
+\tagtable{counts}{Numerators of the four terms in~\eqref{eq:corners}}
+{\tbl\begin{tabular}{llrrrrr}\toprule
+ & Link & $U(a)$ & $U(b)$ & $J$ & $H$ & $100 B$\\ \midrule
+\rows{counts}
+\bottomrule\end{tabular}\par}
+\smallskip
+{\small\noindent Rows are the recorded links, order means the least concordant chronological links, same means equal ranks, and free means opposite ranks without the order constraint. Divide the first two counts by the mutant count and the last two by the control count.}
+
+\medskip
+For example, in O choose $a=(8.81250,6.18752)$ and $b=(10.81251,8.18749)$. With opposite ranks the four counts give
+\[
+ \frac{687+519}{906}+\frac{814+915}{919}-3
+ =\frac{29491}{138769}.
+\]
+The counts alone give a lower bound. For S an upper bound on the minimum instead requires a feasible table of sufficiently low cost, or the lifted one-coordinate comparison~\eqref{eq:squeeze}. The accompanying certificates supply plans and potentials for both archives, including the equal-rank S plan at $-19423/289536$.
+
+\page{An exact simplification for free lists}\label{app:free}
+Let $d\ge1$ and suppose every endpoint list on both sides is unlinked. For arbitrary finite cost tables $c_k$ let $B_k(t)$ be the minimum scalar expectation of $\min(c_k,t)$. Write $a,b$ for the smallest and largest entries across all tables and $L$ for the lowest expected minimum cost. Then
+\begin{equation}\label{eq:price}
+ L=\max_{a\le t\le b}\left\{\sum_{k=1}^d B_k(t)-(d-1)t\right\}.
+\end{equation}
+An integer price suffices for integer costs. The case $a=b$ is immediate. In particular $t=-1,0,1$ give exactly~\eqref{eq:scalar} for ternary signs, extending the price interval to $[-1,1]$ if needed.
+
+\topic{Projection onto the coordinate attaining the minimum}
+Select one minimizing coordinate on each match. Its partial table $\gamma_k$ has each marginal dominated by its prescribed univariate law and $\sum_k|\gamma_k|=1$. Conversely fill the unused marginal mass of coordinate $k$ on the portion labelled by other coordinates. There are no cross-coordinate restrictions. The minimum cannot exceed the selected cost, proving equivalence as in Theorem~\ref{th:flow}. Pricing the total equality at $t$ gives
+\[
+ \max_t\left\{t+\sum_k\min_{\gamma_k}\int(c_k-t)\,d\gamma_k\right\}.
+\]
+The partial tables are now independent. Each term equals $B_k(t)-t$ by dropping positive-cost cells in one direction and completing residual marginals for the capped cost in the other.
+
+\topic{Why this follows from earlier work}
+For completeness reduce the problem to Corollary~2 of~\cite{joint}. Put $M=b-a>0$. Give each of $d$ disjoint row and column blocks mass $1/d$. Inside block $k$ charge $c_k-a$, elsewhere $M$. For this matrix $C$ encode row $i$ by $(C_{ij})_j$ and column $j$ by a vector zero at $j$ and $-M$ elsewhere. The minimum coordinate difference is exactly $C_{ij}$. Coincident vectors can be split back proportionally. These artificial coordinates need not be dates.
+
+Retain mass $1/d$. Off-block flow can be replaced inside blocks at no greater cost. After keeping the diagonal portions the unused row and column totals agree within each block, and suffice to refill the discarded mass.
+
+\subpage{A common optimum for two rules}\label{app:common}
+In the notation of~\cite{joint}, $\rho=1-1/d$ and $dV_\rho(M)=L-a$. The same replacement works at any cap $u$ for full mass, so
+\[
+ dV_0(u)=\sum_k[B_k(a+u)-a].
+\]
+Substituting into $V_\rho(M)=\max_{0\le u\le M}\{V_0(u)-\rho u\}$ gives~\eqref{eq:price}. For integer costs the vectors and $M$ are integral. The integer version of that corollary gives the integer prices as well.
+
+\begin{proposition}[Simultaneous attainment for unlinked signs]\label{prop:common}
+For arbitrary finite ternary tables with completely free internal links, a single joint plan minimizes both the minimum of the scores and their arithmetic mean. It minimizes every convex combination of these two objectives.
+\end{proposition}
+The scalar step is a weight-ratio result in matching theory. For rational masses use replicas, give a loss edge weight 2 and a tie edge weight 1, and omit wins. A lexicographically maximal matching maximizes total weight by Theorem~2.1 of B\'erczi et al.~\cite{berczi} at ratio two. Completing it along the unused rows and columns gives the required minimizer since weight equals $1-s$. The proof below works directly with arbitrary masses.
+
+\begin{proof}
+First consider a single scalar table with cost $s\in\{-1,0,1\}$. Among its net-minimizing plans take one maximizing loss mass. It must already maximize loss over all plans. Otherwise the partial matching on loss cells admits an augmenting path~\cite{flow}. Its first row and last column have unused loss capacity, so each has positive mass in a nonloss cell.
+
+Augment the path by a small $\epsilon$, increasing loss mass by $\epsilon$. Remove $\epsilon$ from those two nonloss cells. If they are the same cell, remove it just once. Otherwise put $\epsilon$ in the cell joining the displaced row and column. This restores both marginal laws. The new cell costs at most $\epsilon$ in total, while the path saves $\epsilon$ and the removals cannot increase cost. A strict improvement or more loss at the optimum contradicts the choice of plan.
+
+Fix such a scalar plan in every coordinate. Now apply~\eqref{eq:price} to the resulting sign laws, with a constant opponent and the score itself as each cost. The per-coordinate values at prices $-1,0,1$ are $-1,-\ell_k,b_k$. Thus the same lower endpoint~\eqref{eq:scalar} is attained. Lift the coupled signs by conditional sampling of the corresponding original scalar pairs. Each retains its net optimum, proving the assertion for the mean as well.
+\end{proof}
+
+For two coordinates one may simply pair the signs in opposite ranks. This argument does not preserve a supplied within-animal key or chronology.
+
+\page{Numerical verification}\label{app:replay}
+The reproducibility package pins the two public files by SHA-256. We normalize the dates to the nearest microday. Literal spreadsheet decimals change one movement sign out of 868,608 in S. Its recorded pair still loses on lifespan. Appendix~\ref{app:cells} treats the corresponding relinking issue. The two inequalities in a gain are tested by integer subtraction and multiplication. No imputation enters the main analysis. The complete samples total 1,825 and 1,899 records. In O the rows belong to 9 recorded devices per arm, with 41 mutant and 46 control plates. A device plus plate label defines a plate. Opposing records are never required to share a device or plate.
+
+\topic{An independent check on each minimum}
+For every recorded-link comparison a direct transportation solver augments on cells where current dual bounds are tight. When no augmenting path remains, the least reduced cost leaving the reachable row set gives the next price step. Each two-marginal minimum is checked by matching its plan to feasible prices. R verifies 114 plan--price pairs, testing marginals, nonnegativity, cell inequalities and equality of objectives. We also recomputed eight lower endpoints by the network in Section~\ref{sec:flow}, with independent integer checks of capacities, balances and reduced costs, and compared them with the rank construction. In particular, preserving only device labels in O gives $+34.90$ points.
+
+\topic{Contacts and interpolation}
+At dating error $e$ the observations move in opposite directions at unit speed or stop at zero. In microday units the additive comparison can change at half-integers and the relative comparison at multiples of $1/21$ while both dates move. With one date clipped at zero the day floor decides. All transitions therefore lie on the $1/42$ microday grid. On the twice finer grid we checked the prices and plans just before, at and just after each of nine boundaries. For~\eqref{eq:mix} we scaled each rational weight $p/q$ using integer costs $2q\,c+p|s_T-s_V|$. Equality of a feasible plan and dual prices at a knot certifies the value at that knot.
+
+\topic{Verification scope}
+The four-date plans are primal witnesses. R separately checked their projections and attainment of three previously certified bounds. Small enumerations include two sets of 15,400 attainment checks over 175 monotone ternary tables, partitions through seven records and both varying arms. Lean~4.37.1 verifies selected discrete steps, including the block sum for supplied nonnegative tight heights, the arithmetic equivalence of the prefix tests and the price inequalities in Section~\ref{sec:toyproof}. The transport duality, real-valued sharpness constructions, input semantics and numerical computations remain separate from that formal verification.
+
+\subpage{How to check the numerical results}\label{app:guide}
+The guide \texttt{REPRODUCE.md} gives three levels of checks and optional search and rebuild steps. Table~\ref{tab:actual} is regenerated from the recorded-pair witnesses. Rebuild the date lists with \texttt{prepare.py} before checking the empirical tables.
+
+\topic{Optimality without repeating a search}
+For Table~\ref{tab:totals}, \texttt{whole/code/verify.py} recomputes the four lower counts on the date lists and verifies the two permutations and the positive weights in each witness. It checks every animal's total, including zero weight for omitted controls in a single round. Permutations are feasible for the relaxation. A feasible whole witness matching that lower bound proves equality. No unproved convergence of a search routine is used.
+
+The grid has 63 rule and 36 timing entries. The reference case repeats in nine scenarios, leaving 90 settings. The independent \texttt{helpers/check\_grid.py} checks every positive weight and covers all dual cells by grouping columns with the same price. For fixed $x$, the least minimum score within such a group is its score at the two separate column maxima. The column attaining the worse sign suffices. This also works for strict comparisons and clipped dates.
+
+For the seven records, \texttt{helpers/fraction\_curve.py} checks the four prices and the plans at $z=0,2,3,4$. A separate enumeration in \texttt{counterexample.py} covers $72\cdot415=29{,}880$ cases. The strict-slack example is in \texttt{review\_checks.py}.
+
+\topic{Checks requiring further inputs}
+The original archives supply the input and literal-decimal checks. An independent R implementation checks the 114 base pairs and separate whole-link results. The six interval programs in Appendix~\ref{app:latent} have distinct primal and dual certificates, checked separately at zero, six and twelve hours and immediately before, at and immediately after the contact.
+
+\topic{Checks outside the empirical data}
+The two-level construction was tested on 69,300 finite configurations. Formal checks concern selected components only. For the seven records, \texttt{Link.lean} and \texttt{Seven.lean} cover the 504 printed inequalities, summation at integer scales and attainment for all rational $z$. The real interpolation argument is in the text. For Theorem~\ref{th:selection}, Lean checks the nonpositive-price inequality and the sign algebra with cleared integer denominators. See \texttt{cap/code/verify.py} for the seven tables and \texttt{observed.py} in the same folder for the four recorded-pair witnesses. The derivations of the general results do not use the archive data.

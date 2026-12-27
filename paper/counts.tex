@@ -1,0 +1,35 @@
+\page{Reproducible counts}\label{sec:counts}
+The next table gives the scalar and joint lower counts from~\eqref{eq:four}. The first two columns of numbers are for mutants and the last two are for controls. Counts in a joint row are lower bounds for all chronological relinkings. The same inputs give equality on the supplied plans.\par
+\medskip
+{\tbl\begin{tabular}{lllrrrr}
+\toprule
+Study & Comparison & Score & $A$ & $B$ & $J_0$ & $H_0$\\\midrule
+\rows{cutcounts}
+\bottomrule
+\end{tabular}\par}
+
+\topic{Cut locations}
+Use integer microdays. Each entry in the scalar columns is the corresponding pair of lower and upper cuts. The joint columns use pairs of $(T,V)$ values. $z_J,z_H$ are the control cutoffs in Section~\ref{sec:bounds}.
+
+\medskip
+{\tbl\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lll}
+\toprule
+& Scalar $T$ & Scalar $V$\\\midrule
+S balanced & 32824120, 39664641 & 25407454, 30682789\\
+S one round & 32824120, 39664641 & 26974456, 32636620\\
+O balanced & 8812500, 10812510 & 6187520, 8187490\\
+O one round & 8812500, 10812510 & 6270810, 8229210\\\bottomrule
+\end{tabular}\par}
+\medskip
+{\centering\small\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llll}
+\toprule
+ & Joint $a$ & Joint $b$ & $z_J,z_H$\\\midrule
+S balanced &(31331308,30682789)&(39664641,38331308)&34464439,43631106\\
+S one round &(31365845,30682789)&(39664641,38331308)&34490786,43631106\\
+O balanced &(8812500,6437480)&(10812510,8395880)&9812500,11893761\\
+O one round &(8812500,6437480)&(10812510,8437470)&9812500,11893761\\\bottomrule
+\end{tabular}\par}
+\medskip
+The separate sensitivity analysis in Section~\ref{sec:censor} uses the recorded links with missing dates completed as specified. Its baseline corners are $(32914641,24719954)$ and $(39664641,29865787)$. For the latest 284 use $(32914641,26974456)$ and $(39664641,32636620)$. Counts $(817,651,1365,1676)$ give $892(-6)+737(-527)=-393751$ on 1,314,808 units. The table \texttt{grid/latest284.csv} attains this at both caps.

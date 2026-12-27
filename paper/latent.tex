@@ -1,0 +1,20 @@
+\page{If only the true dates have to be ordered}\label{app:latent}
+Our first error analysis requires chronology at the time of relinking the recorded lists. Suppose instead that a measured date $z$ represents a latent value in $[L(z),U(z)]=[(z-e)_+,z+e]$ and \emph{only} the latent dates have to be ordered. The mass of a reported date can split across several corrected values in its interval. There are no remaining within-arm keys. Work within each arm and keep the cross-arm minimum.
+
+A proposed within-arm pair $(t,v)$ is feasible iff $L(v)\le U(t)$. For the lowest O value the least favorable corrected pairs are
+\[
+ X^\star=(\max\{L(t),L(v)\},L(v)),\qquad
+ Y^\star=(U(t),\min\{U(t),U(v)\}).
+\]
+They are the coordinatewise least and greatest feasible vectors respectively. Thus the first arm needs only the grid of lower endpoints of both lists, and the second only the upper endpoints. In either arm, characterizing a corrected univariate law $\mu_k$ requires exactly the CDF bands
+\[
+ F_{U(k)}(z)\le F_{\mu_k}(z)\le F_{L(k)}(z).
+\]
+Here $F_{U(k)}$ and $F_{L(k)}$ count the recorded endpoint bounds with their original masses. Necessity follows pointwise and sufficiency follows by matching equal quantiles, since both bound maps are increasing. Across a gap between consecutive grid points $g_i,g_{i+1}$ check
+\[
+ F_{U(k)}(g_{i+1}-)\le F_{\mu_k}(g_i)\le F_{L(k)}(g_i).
+\]
+
+Now optimize over $\mu_T,\mu_V$ and the selected submeasures of Lemma~\ref{lem:select} with the same inter-arm arcs. This is a linear program. To lift a solution, apply the lemma first and then assign the original list entries to each corrected endpoint by rank. The two assignments can be performed conditionally on the corrected dates because there are no other within-arm keys. We require no general integrality property of this larger program.
+
+In O the resulting minimum at 12 hours is $29535/277538$, or $+10.64$ points. Just before $21249/1250=16.9992$ hours it is $316/416307$, falling to $-137/416307$ at that boundary. Feasibility changes when $2e=v-t$, which is on the same contact grid as the other transitions. In S moving dates in the favorable direction and using equal ranks remains optimal. Even without chronology that choice is an upper bound and it respects the order. Thus separation on complete records survives 12 hours under either model.

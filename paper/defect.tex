@@ -1,0 +1,111 @@
+\page{When greater concordance can lower a guarantee}\label{sec:def}
+Let $A$ be a real table on $\{-1,0,1\}^2$, nondecreasing in each index.
+Write $\bb$ for~\eqref{eq:B} with cost $A(s_T,s_V)$. With fixed univariate marginals, a link is \emph{more concordant} if its joint CDF is everywhere at least as large. Equivalently, every upper rectangle has at least as much mass. In particular the two dates need not be perfectly aligned after the change.
+
+Choose one arm. Its $n$ records form $b$ known, nonempty blocks of prescribed sizes $m_1,\ldots,m_b$. Within a block the two lists are fixed, each entry worth $1/n$ of total mass. Links may split mass and must obey $V\le T$. Change the link in each block to a weakly more concordant one, keeping one arbitrary, finitely supported opposing probability law on ordered dates fixed. The cross-arm minimization ignores block labels and is solved afresh.
+
+\begin{equation}\label{eq:defect}
+ E(i,j)=\min\{A(i,1),A(1,j)\},\qquad
+ D=\max_{i,j\in\{-1,0,1\}}\{E(i,j)-A(i,j)\}.
+\end{equation}
+Thus $D$ measures the largest amount by which the two best single-coordinate extensions overstate a cell.
+
+\begin{theorem}[Sharp drop for a fixed block design]\label{th:drop}
+For either choice of the changing arm,
+\begin{equation}\label{eq:drop}
+ B_{\rm old}-B_{\rm new}\ \le\ (1-b/n)D.
+\end{equation}
+For strictly increasing finite $G_k(u)>u$ on the nonnegative reals, the maximum over date lists, admissible links and the common opposing law is exactly the right side. Permutations suffice for equality, with $n$ equally weighted records in the opposite arm.
+\end{theorem}
+
+\noindent The upper bound requires only weak increase of $G_k$. The maximum ranges over datasets. A specific experiment can have a smaller drop.
+
+\topic{A score choice with consequences}
+For our minimum rule $D=0$. If some block has at least two entries, monotonicity over all lists and opponents holds exactly when $A=E$ (Proposition~\ref{prop:aligned}). Singleton blocks alone impose no such restriction. Among symmetric rules with $A(i,i)=i$, only the minimum qualifies. The arithmetic mean has $D=1$. Even though each of its two terms concerns just one date, the two terms must use the same cross-arm matching.
+
+\subpage{Why one record per block escapes the penalty}
+Orient both coordinates in the changing arm so that larger is better for its contribution to the score. Use $u=(t,v)$ if the mutant arm changes and $u=(-t,-v)$ if controls change. Both signs in~\eqref{eq:sign} then increase weakly in the respective $u$ coordinate. Simultaneously reflecting both axes preserves the concordance comparison by inclusion--exclusion with the two fixed marginals, using left limits at atoms.
+
+Write $P_0,P_1$ for the old and new oriented laws, $R$ for the fixed opposing law, and $f(u,z)$ for the score with arguments in this order. Finite transport duality~\cite{kellerer} gives a single vector of column offsets $w$ with
+\begin{align}
+ h(u)&=\min_{z\in\mathrm{supp}(R)} \{ f(u,z)+w(z)\},\label{eq:tight}\\
+ B_{\rm old}&=P_0h-Rw,\qquad B_{\rm new}\ge P_1h-Rw.\nonumber
+\end{align}
+Here $P h$ denotes integration. At an optimal dual for $P_0$, replacing each row by its largest feasible value gives~\eqref{eq:tight}. This defines $h$ even on impossible rows of the product grid, which we use for evaluating functions only. The very same offsets are feasible after relinking.
+
+In a block let $a,d$ be the largest oriented coordinates on its two lists. On this grid define
+\[
+ H(u)=\min\{h(u_1,d),h(a,u_2)\}.
+\]
+The function $h$ increases in both arguments. Hence $h\le H$. Every nonempty upper level set of $H$ is an upper rectangle. Summing the finite level increments shows that the mean of $H$ cannot fall in this block. Now take a column attaining~\eqref{eq:tight} at $u$, with signs $i,j$. Use it again at both boundary points to obtain
+\[
+ H(u)\le\min\{A(i,1),A(1,j)\}+w(z)\le h(u)+D.
+\]
+The two functions agree everywhere on the faces $u_1=a$ or $u_2=d$. Their union carries at least $1/n$ of unconditional mass in this block, even with split links. Applying each block's own $H$ gives
+\[
+ B_{\rm old}-B_{\rm new}
+ \le P_0h-P_1h\le \sum_{\ell=1}^b (m_\ell-1)D/n .
+\]
+The proof charges each block according to its size while using just one set of opposing offsets.
+
+\subpage{Attainment with unequal block sizes}
+Assume $D>0$ and $N=\max_\ell m_\ell>1$. Otherwise leave the links alone.
+Take $(i,j)$ attaining $D$, necessarily with $i,j<1$. Use levels $1,\ldots,N$ of increasing goodness separately for each date. For every cut $r<N$ there is an opposing date that gives sign $i$ on the first $r$ levels of $T$ and $+1$ on all later levels. The same holds for sign $j$ on $V$. Appendix~\ref{app:cuts} constructs actual dates and checks chronology for either changing arm.
+
+For a block of size $m$, begin with $(k,N+1-k)$ for $1\le k\le m$. Its ranks are opposite, hence least concordant for those lists. Relink to
+\[
+ (k,N-k)\quad(1\le k<m),\qquad (m,N).
+\]
+The second ranks undergo one cyclic shift. For each $k<m$ supply one opposing row with cuts $(k,N-k)$. Add one opposing row per block giving a constant score $F$ against the entire changing arm.
+
+\panel{rotation}{Attaining the bound with five records}{In A no point lies in the rectangle with cuts $(2,3)$. In B one new point does. Open circles mark the original positions. Each square has a corresponding cut pair. The diamond is paired to the constant column.}
+
+\medskip
+For \emph{any} original row $(s,N+1-s)$ and \emph{any} informative column $(k,N-k)$, the signs are $(i,1)$ if $s\le k$ and $(1,j)$ otherwise. Even cross-block assignments therefore give an old value of at least $[(n-b)E(i,j)+bF]/n$. Each new nonterminal row can use its own cuts for $A(i,j)$. Sending the last rows to the constant columns gives a new value at most $[(n-b)A(i,j)+bF]/n$. Subtraction proves sharpness.\hfill$\square$
+
+
+\subpage{The cost of a complete reversal}\label{sec:weak}
+\begin{proposition}[Changing opposite ranks to equal ranks]\label{prop:aligned}
+Fix finite nondecreasing $G_k(u)>u$. In the design of Theorem~\ref{th:drop}, restrict the comparison to feasible opposite ranks followed by equal ranks in every block. The maximum drop over lists and a common opposing law is
+\[
+ \frac{D}{n}\sum_{\ell=1}^b\lfloor m_\ell/2\rfloor .
+\]
+\end{proposition}
+\begin{proof}
+For two crossed rows let $l,r$ be their coordinatewise minimum and maximum in the oriented coordinates. The larger old height is at most $h(r)$. The smaller is at most $h(l)+D$ by evaluating the minimizing column at $l$ on both old rows. Each exchange therefore costs at most $D/n$ under the old offsets. Reversing the second list takes only $\lfloor m/2\rfloor$ disjoint exchanges in a block of size $m$.
+
+If $D=0$, take constant lists. Otherwise choose $(i,j)$ attaining $D$. In either coordinate realize its target $q=i$ or $j$ on a low-quality level $L$ and $+1$ on a high-quality level $H$. For any $s\ge0$ the actual dates in this table work even on a plateau of $G$.
+\[
+\begin{array}{ccccc}
+\text{Changing arm}&q&L&H&\text{Opponent}\\\hline
+ X&-1&s&G(G(s))&G(s)\\
+ X&0&s&G(s)&s\\
+ Y&-1&G(G(s))&s&G(s)\\
+ Y&0&G(s)&s&G(s)
+\end{array}
+\]
+Start the $T$ construction above all $V$ dates. In a block $m=2r+e$ with $e\in\{0,1\}$, use $r$ each of $LH,HL$ and $e$ of $HH$. These are opposite ranks. Equal ranks give $r$ of $LL$ and $r+e$ of $HH$.
+
+Use $\sum r$ copies of the same informative opponent and fill the other places with a constant-score opponent as in Appendix~\ref{app:cuts}. Each informative column previously cost at least $E(i,j)$, irrespective of block. Now it can use one $LL$ at cost $A(i,j)$. This attains the bound.
+\end{proof}
+
+\noindent The coefficient is smaller than $1-b/n$ if a block has size at least three. The maxima then differ when $D>0$ under the common strict-threshold assumptions.
+
+\subpage{Why reoptimization matters}\label{sec:example}
+Use the day and percentage margins from Section~\ref{sec:score}. Hold the three controls $(7,4),(9,2),(20,20)$ fixed and use the arithmetic mean of the two signs. For each linkage, minimize over all six assignments. This suffices by integrality of the assignment problem~\cite{lee}.
+
+\medskip
+{\tbl\setlength{\tabcolsep}{6pt}\begin{tabular}{llr}
+\toprule
+Link & Mutant records & Minimum mean\\\midrule
+Opposite & $(6,5),(8,3),(10,1)$ & $-1/3$\\
+Partial rotation & $(6,3),(8,1),(10,5)$ & $-1$\\
+Equal & $(6,1),(8,3),(10,5)$ & $-2/3$\\
+\bottomrule\end{tabular}\par}
+\medskip
+\noindent Starting from the same crossed records, the partial increase in concordance costs $2/3$ while the full reversal costs $1/3$. Both attain their respective worst drops. At a fixed opponent the arithmetic mean is additive in the two coordinates. Its optimized value still depends on the linkage because both dates must use the same opponent.
+
+\input{flat}
+
+\topic{Which hypothesis matters}
+Proposition~\ref{prop:aligned} needs only two levels per date. For the unrestricted change in Theorem~\ref{th:drop}, sharpness uses an entire sequence of cuts. Nondecreasing thresholds suffice for its upper bound, but the step example shows why that condition alone cannot give equality in general.

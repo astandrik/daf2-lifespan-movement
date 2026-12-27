@@ -1,0 +1,11 @@
+\page{A balanced series of assignments}\label{sec:rounds}
+In S the 768 mutant rows each have weight 377 and the 1,131 control rows weight 256 on a denominator of 289,536. To express this as a series of rounds, view the weight between two records as the number of parallel edges between them. Add 363 dummy mutant vertices, each of degree 377, to fill the deficit of 121 edges at each control. The totals agree.
+
+Generally $n d_X=m d_Y$. Fill $m-n$ dummy rows to degree $d_X$ against the $m$ deficits $d_X-d_Y$, allowing repeated edges. The resulting bipartite multigraph is regular of degree $d_X$. For any subset of left vertices its edge count cannot exceed $d_X$ times the number of its neighbors. Hall's theorem~\cite{hall} gives a perfect matching. Remove it and iterate. Ignore dummy edges when reading the resulting $d_X$ rounds. Every round uses each mutant exactly once and uses distinct controls, while each control appears $d_Y$ times across rounds. The two internal permutations are fixed throughout.
+
+Conversely an equally weighted series with every control appearing $K$ times gives the balanced margins. If it has $R$ rounds, $nR=mK$. Thus $m/\gcd(n,m)$ divides $R$. In S, 377 is minimal. The construction uses the supplied integer table. Arbitrary real tables need not have finite equal-weight schedules.
+
+\panel{rounds}{One realization at the exact Statzer zero}{The scores average to zero. There are 182 negative and 195 positive rounds. In the unsorted schedule exchange controls 354 and 562 for mutant 5533 between round IDs 1 and 23. This gives 181 and 196 with the same aggregate. These counts do not estimate harm.}
+
+\topic{Why cancellation is necessary}
+For one S round let $C$ sum the minima and $S$ sum both signs. An exact zero at $\lambda_*$ requires $24007C+144489S=0$. These two coefficients are coprime and $|C|\le768$, forcing $C=S=0$. At this interior optimum the aggregate must attain all three bounds. Equality in the joint bound forces tightness on every used edge, because all slacks are nonnegative. Equality also forces both mutant counts to attain their lower bounds. Every round has mutant price sum $436+219-768=-113$ and nonpositive control prices. Thus $C\le-113$. No round can score zero. The zero average forces both signs in every optimal balanced series.

@@ -1,0 +1,24 @@
+\subpage{What censoring can change}\label{sec:censor}
+The preceding S analysis is conditional on two recorded dates. The Statzer workbook lists 1,474 mutants and 1,784 controls. Of these 677 and 643, respectively, have the censor flag. Their displayed dates coincide, as do those of two complete mutants and 35 complete controls. The latter stay in. Among unflagged animals 29 and 10 respectively lack $V$. This leaves 768 and 1,131 complete records.
+
+\topic{Two conditional interpretations}
+Keep all observed within-animal links. Take the unflagged missing $V$ anywhere in $[0,T]$. For a flagged row with a repeated date $f$, suppose $f\le T\le100$ days. This illustrative closed ceiling applies only to flagged deaths. We compare two hypotheses about the movement field. Neither is identified by repetition of the date. For each completion use the full empirical weights and the minimum rule $\lambda=0$.
+
+\medskip
+{\tbl\begin{tabular}{lrr}
+\toprule
+Assumption on flagged movement & Lowest $100B$ & Highest $100B$\\\midrule
+$V=f$ & $-100.00$ & $-38.53$\\
+$f\le V\le T$ & $-100.00$ & $+23.38$\\\bottomrule
+\end{tabular}\par}
+\medskip
+The highest balance assigns $(f,f)$ to flagged controls and $(100,f)$ or $(100,100)$ to flagged mutants. Fill unflagged missing movement dates with $T$ for mutants and zero for controls. Reverse the roles for the lowest value. Monotonicity makes these choices simultaneous optima.
+
+\topic{An exact threshold on the number of uncertain rows}
+Choose up to $k$ of the 677 censored mutants to allow $f\le V\le T$ and keep $V=f$ on the other flagged rows. With every other choice as favorable as possible, the highest value for $0\le k\le350$ is
+\[
+ B_{\max}(k)=\frac{223k-63329}{164351}.
+\]
+The value first becomes positive at $k=284$, by only $3/164351$. The actual number of later cessations is unknown. To prove the formula, start with the verified value $-63329/164351$ at zero. Reuse the zero-release minimizing plan. Each altered row has mass $1/1474$ and its score rises by at most two, giving the upper increment $2k/1474$. For equality, the counts at the baseline corners in Appendix~\ref{sec:counts} are $887,604,1264,1596$. There are 350 flagged mutants with $f<24.719954$ days. Moving any $k$ of these to $V=100$ raises both upper counts by $k$. Equation~\eqref{eq:four} attains the bound.\par
+\smallskip
+The result depends on which dates can change. Releasing the latest 284 gives a highest balance of $-29.95$ points. The upper scenarios still work with a closed cap of $54.595012$ days, the latest flagged date (Appendix~\ref{sec:counts}). The lower extremes at 100 days need not survive that change.

@@ -1,0 +1,66 @@
+\page{How much control selection changes the answer}\label{sec:cap}
+Keep both chronological permutations fixed before drawing a one-to-one assignment. In Statzer each round uses every mutant and 768 distinct controls. Allow any probability law on such rounds under which no control is included with probability greater than $p$. All restrictions are conditional on the chosen links. Write $L(p,\lambda)$ for the least expected score over the laws and over both permutations. Feasibility requires
+\[
+ p_0=768/1131=256/377\le p\le 1.
+\]
+At $p_0$ all control inclusion probabilities must be equal. At $p=1$ the law can concentrate on the worst single assignment. Intermediate caps bound the weight of each control by $p/768$, an instance of one-sided trimming~\cite{trim}.
+
+\begin{theorem}[A sharp selection boundary for Statzer]\label{th:selection}
+For every $0\le\lambda\le1$ and $p_0\le p\le1$ the sign of $L(p,\lambda)$ is the sign of $p_*(\lambda)-p$, where
+\begin{equation}\label{eq:frontier}
+ p_*(\lambda)=\max\left\{\frac{801\lambda-226}{796-43\lambda},
+                           \frac{754\lambda-226}{796-106\lambda}\right\}.
+\end{equation}
+In particular $p_*(\lambda_*)=p_0$ and $p_*(1)=88/115$. Below $\lambda_*$ no feasible cap can guarantee even a nonnegative expectation.
+\end{theorem}
+
+\panel{cap}{Where a positive expectation is guaranteed}{The line gives equality. Its interior dot is the switch of the active movement cut. A bound above the curve permits a deficit. The axes enlarge the range where the sign can depend on the two choices.}
+
+\noindent At the exact balanced zero any increase in the cap permits a negative expectation. At full mean weight the positive region is $256/377\le p<88/115$, approximately $67.90\%$ to $76.52\%$. Plot labels are rounded.
+
+\subpage{A common linkage on each interval}\label{sec:cap-proof}
+\noindent\textit{Proof of Theorem~\ref{th:selection}.}
+Use totals per round, before dividing by 768. For any of the prices in Section~\ref{sec:bounds}, a control contributes its price times its inclusion probability. The price is nonpositive. Replacing that probability by $p$ gives a lower bound. The prices in the balanced S rows of Appendix~\ref{sec:counts} and one further movement cut yield
+\begin{gather*}
+ T(p)=342-334p, \qquad C(p)=-113-398p,\\
+ V(p)=\max\{233-419p,\ 186-356p\}.
+\end{gather*}
+Here $T,V$ stand for lower bounds on the sums of the two signs and $C$ for the sum of the minima. The extra cut uses $26.261678,31.740787$ days and counts $546,408,860,1046$. Thus
+\begin{equation}\label{eq:capvalue}
+ 768 L(p,\lambda)\ \ge\ (1-\lambda)C(p)+\lambda[T(p)+V(p)]/2.
+\end{equation}
+
+\tagtable{caps}{Whole-record witnesses at the ends of two intervals}
+{\tbl\begin{tabular}{llrrrrr}\toprule
+Links & $p$ & Rounds & $\sum s_T$ & $\sum s_V$ & $\sum c$ & Used controls\\\midrule
+\rows{caps}
+\bottomrule\end{tabular}\par}
+\smallskip
+\noindent{\small Totals are across all rounds. The two tables of each letter use exactly the same pair of internal permutations. The two letters use different links.}
+
+\medskip
+For $p=k/r$ in the table the supplied integer matches have row sums $r$ and column sums at most $k$. Fill control deficits up to $r$ with dummy rows as in Section~\ref{sec:rounds}. Thus $r$ ordinary rounds suffice. All three bounds hold with equality after dividing the displayed totals by $r$. On either interval mix its two endpoint lotteries in the proportions interpolating $p$. The links stay fixed. Since the movement bound switches at $47/63$, all three bounds are affine on each interval. This proves equality in~\eqref{eq:capvalue} through $11/13$.
+
+Twice the right side is the maximum of
+\[
+ (801\lambda-226)-(796-43\lambda)p,\qquad
+ (754\lambda-226)-(796-106\lambda)p .
+\]
+Both slopes in $p$ are negative. At $11/13$ even the mean is negative, so the same feasible lottery gives a deficit for every larger cap. Both expressions stay negative there. This proves the sign criterion on the entire domain.\hfill$\square$
+
+\subpage{Omitting controls and drawing at random}\label{sec:omission}
+\topic{An exact threshold for equal reweighting}
+Suppose the comparison keeps a fixed set of $q$ controls chosen adversely and gives each weight $1/q$. All 1,131 controls need lawful links, including those left out. Each of the 768 mutants keeps weight $1/768$. This is a restriction of the lottery problem at $p=768/q$ when $q\ge768$. The price bound applies directly. Merely requiring eligibility would let the optimizer add unused controls to the worst injection. Equal weights matter.
+
+At $\lambda=1$ the minimum is strictly positive for every choice omitting at most 127 controls, since $768/1004<88/115$. For $q=1004$ and $1003$ the second movement cut applies. At those sizes the mean bound is
+\[
+ \frac{528}{1536}-\frac{345}{q}
+ =\begin{cases}1/8032 & q=1004,\\-7/32096 & q=1003.\end{cases}
+\]
+The supplied equal-weight tables attain both values. Thus 128 omissions can eliminate the guarantee. The witnesses omit both dates of each excluded source row before relinking. We make no assertion that every choice of 128 gives a deficit.
+
+\topic{A rounding hazard}
+At $92.33\%$ on the mean, the balanced value on the scale of 100 is only $+0.0001814$. A single omitted control can give $-0.02941$ points. For $q=1130$ a separate witness attains~\eqref{eq:capvalue} with equal weights on that subset, reusing links A in Table~\ref{tab:caps} and omitting source line 427, which retains its own movement date. Requiring these fixed subset weights is stronger than imposing a cap. We verify equality separately at the three indicated sizes.
+
+\topic{A simple random subset}
+Select 768 controls uniformly without replacement after fixing both internal links. Allow the worst possible matching after the draw. Equal marginal inclusion gives the balanced lower bound by averaging tables, as in Section~\ref{sec:witness}. The uniform subset law imposes more structure. At a mean weight of $92.30\%$, even though this is below $\lambda_*$, the expected score is at least $+0.01052$ points. Appendix~\ref{app:lottery} proves this small strict improvement by exact counting. We give a sufficient bound for this law. We do not identify its exact root, the sign of any one draw or the proportion of negative draws.

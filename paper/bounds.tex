@@ -1,0 +1,32 @@
+\subpage{Lower bounds from four lists}\label{sec:bounds}
+\noindent\textit{Proof of Theorem~\ref{th:whole}, lower bounds.}
+Reuse the rectangles of Proposition~\ref{prop:corners}. For $a\le b$ write
+\[
+ U(a)=\{x:x\ge a\},\quad J=\{y:y<G(a),\ G(y)\le b\},\quad
+ H=\{y:y<G(b)\}.
+\]
+The functions $u=\ind_{U(a)}+\ind_{U(b)}-1$ and $v=\ind_J+\ind_H-2$ obey $u(x)+v(y)\le c(x,y)$. Indeed outside $U(a)$ the sum is at most $-1$. On $U(a)$ the set $J$ prevents a loss. On $U(b)$ it forces a win and $H$ prevents a loss. We have $J\subseteq H$. The same proof in one coordinate applies to either scalar sign.
+
+Let $A,B,J_0,H_0$ denote the four counts or any lower bounds on them. Let $d_X=N/n,d_Y=N/m$ for balance and $d_X=d_Y=1$ for a single round. In both cases a lower bound on the total is
+\begin{equation}\label{eq:four}
+ d_X(A+B-n)+d_Y(J_0+H_0-2m).
+\end{equation}
+For one round the sum of $v$ over the selected controls is at least its sum over all $m$ because $v\le0$. This direction matters when some controls go unused.
+
+\topic{Counting without identifiers}
+For the first joint count use
+\[
+ \#U(a)\ge \#\{V\ge a_V\}-\#\{a_V\le T<a_T\}.
+\]
+Indeed a large $V$ that misses the rectangle needs a $T$ in the subtracted interval. Repeat with $b$. For a lower rectangle described by $L(T)$ and $K(V)$ take any $z$ such that $T<z$ implies $L(T)$ on the list. Then
+\[
+ \#\{L(T),K(V)\}\ge\#\{T<z\}-\#\{V<z,\ \neg K(V)\}.
+\]
+The excluded records must have $V\le T<z$. These inequalities remain valid for fractional links by integrating the pointwise inequalities.
+
+\topic{Example}
+For balanced S the joint counts are at least $439-3$, $226-7$, $805-8$ and $1071-4$. Equation~\eqref{eq:four} gives
+\[
+ 377(436+219-768)+256(797+1067-2262)=-144489.
+\]
+The scalar totals are $377( A+B-768)+256(J_0+H_0-2262)$ using the respective one-date counts. Appendix~\ref{sec:counts} gives every cut and count. For a mixture the lower bound on the score is $(1-\lambda)\sum c/N+\lambda(\sum s_T+\sum s_V)/(2N)$ using the indicated lower totals.

@@ -1,0 +1,30 @@
+\page{How fragile is the separation?}\label{sec:stress}
+\topic{Which records were retained}
+Removing zero $V$ dates in O leaves 898 and 912 records. The observed-link balance is $+48.71$ points and the minimum with chronological relinking is $+35.45$. Replacing the death marker by final movement cessation and retaining only $V\le\text{cessation}\le T$ removes three records per arm and gives $+49.31$ at recorded links. The resulting sample has 903 mutants and 916 controls.
+
+In S we know $T$ for the 39 unflagged records lacking $V$. If the other links stay fixed and the missing $V$ can take any value in $[0,T]$, the sharp lower and upper bounds on $100B$ are $-33.61$ and $-25.76$. The most favorable fill uses $V=T$ for mutants and $V=0$ for controls, by coordinatewise monotonicity. Allowing arbitrary chronological relinking after that fill raises the upper endpoint to $-3.85$.
+
+All 1,320 flagged S rows have equal dates, but so do two complete mutants and 35 complete controls. We filter on flags and missingness. We do not interpret the repeated value as an observed endpoint pair. In an intentionally weak model replace each flagged row by any nonnegative ordered pair, without using a censoring time as a lower bound. Preserve the other links, allowing the 39 missing values as above. The minimum balance can then range from $-100$ to $+27.93$ points at the extremes. The same monotonicity proof applies. Zero and a sufficiently large common date realize the extremes on these finite lists. The sign cannot be extended to all listed animals under this information model.
+
+\topic{Which differences count}
+\tagtable{margins}{Selected margins on complete records}
+{\tbl\begin{tabular}{lrrrrrr}\toprule
+Day floor & 1 & 1 & 1 & 1 & 2 & 3\\
+Relative floor & 5\% & 10\% & 15\% & 20\% & 10\% & 10\%\\\midrule
+\rows{margins}
+\bottomrule\end{tabular}\par}
+\smallskip
+{\small\noindent Values in percentage points. O uses the lowest and S the highest balance over chronological links. Each column is a separate calculation.}
+
+\medskip
+At the 20\% margin S is close to zero. Filling its missing movement dates favorably and then allowing relinking gives $+1.90$ points at this margin. These sensitivity checks do not establish uniformity across all choices of margins.
+
+\subpage{Time shifts that would change the sign}\label{sec:time}
+Permit an error of at most $e$ days separately on every recorded date. First relink the observed lists under the indicated restrictions, then perturb dates, preserving chronological order in ordered cases. For O we challenge the positive sign. Move both mutant dates earlier by $e$, clipping at zero, and both control dates later by $e$. For S reverse the shifts to challenge the negative sign. These shifts are feasible and worst for every linked pair. Each coordinate map is nondecreasing, so it preserves the concordance comparisons even if ties appear.
+
+\panel{timing}{Dating error at the first sign change}{Values mark the first boundary where a sign can change, rounded to 0.1 hour. Blue circles challenge the O lower bound. Orange squares challenge the S upper bound. The last row fills unflagged missing movement dates favorably and then uses equal ranks. None of the lengths estimate an instrument's actual error.}
+
+\topic{What survives half a day}
+With the order of the observed dates respected, a 12-hour allowance leaves O at least $+12.86$ points and S at most $-0.54$ on complete records. The separation can break if the order restriction is dropped in O, or if previously missing $V$ values are also filled favorably in S. With the complete within-animal links retained, even 24 hours leaves the two balances at $+10.09$ and $-16.67$ points respectively.
+
+All nine contacts use the microday data. Only the O plate case reaches the opposite sign \emph{at} contact, from $905/832614$ just below $19.49988$ hours to $-1/832614$ there. In the other eight it begins \emph{strictly after} contact. The two unplotted cases exclude zero movement dates in O. Their free and ordered contacts are 11.880629 and 18.927451 hours, both exclusive. Appendix~\ref{app:replay} explains the checks. Appendix~\ref{app:latent} allows the order to hold on the corrected dates alone. There O first becomes nonpositive at exactly $16.9992$ hours.

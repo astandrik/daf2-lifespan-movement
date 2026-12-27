@@ -1,0 +1,75 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[paperwidth=7.75in,paperheight=10.8in,textwidth=5.5in,top=.91in,bottom=.89in,headheight=16pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{173448}
+\definecolor{sea}{HTML}{006A69}
+\definecolor{slate}{HTML}{455E72}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+ pdftitle={What paired dates tell us about lifespan and movement in daf-2 worms},
+ pdfauthor={Anton Standrik},
+ pdfsubject={Optimal matching, ordered outcomes and dependence uncertainty}}
+\newcommand{\revision}{D}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Lifespan and movement in daf-2 worms}
+\fancyhead[R]{\small\sffamily\color{slate}Preprint v1\enspace\textbullet\enspace 27 Dec 2026}
+\fancyfoot[C]{\small\sffamily\color{slate}\thepage}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{sea}#1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\newcommand{\subpage}[1]{\clearpage\subsection{#1}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\daf}{\textit{daf-2(e1368)}}
+\newcommand{\worm}{\textit{C.~elegans}}
+\newcommand{\bb}{B_A}
+\newcommand{\tbl}{\centering\small\setlength{\tabcolsep}{3.5pt}}
+\newcommand{\paperdoi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\panel}[3]{\par\medskip\refstepcounter{figure}\label{fig:#1}\noindent
+  \includegraphics[width=\linewidth]{figs/#1.pdf}\par\nobreak
+  {\small\noindent\textbf{Figure \thefigure.\ #2.} #3\par}}
+\newcommand{\tagtable}[2]{\par\smallskip\refstepcounter{table}\label{tab:#1}
+  {\small\noindent\textbf{Table \thetable.\ #2.}\par}\nobreak\smallskip}
+\makeatletter
+\newcommand{\rows}[1]{\@@input tables/#1.tex }
+\makeatother
+\begin{document}
+\input{opening}
+\input{estimand}
+\input{defect}
+\input{rectangles}
+
+\input{application}
+\input{mixture}
+\input{whole}
+\input{bounds}
+\input{witness}
+\input{contrast}
+\input{rounds}
+\input{selection}
+\input{fixed}
+\input{seven}
+\input{limits}
+\input{censor}
+\input{prior}
+\input{discussion}
+\appendix
+\input{network}
+\input{appendix}
+\input{counts}
+\input{lottery}
+\input{cells}
+\input{latent}
+\input{bibliography}
+\end{document}

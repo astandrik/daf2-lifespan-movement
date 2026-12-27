@@ -1,0 +1,23 @@
+\page{What the witnesses establish}\label{sec:witness}
+\noindent\textit{Proof of Theorem~\ref{th:whole}, attainment.}
+Each witness supplies two permutations and an assignment. In each \texttt{whole/cert} subdirectory for a comparison, \texttt{links.csv} gives the original movement row assigned to every original lifespan row. The positive integer multiplicities in \texttt{pairs.csv} use lifespan row numbers as keys. The checker verifies both permutations, chronology, all weights and all three score totals directly. No optimality claim about the search algorithm is needed.
+
+For balanced S we found two solutions by changing whole links and augmenting a flow on edges tight for all three prices. A separate AI reader recovered a third solution using only the positive within-arm support of the previous fractional plan to choose the two permutations. We reproduced its construction separately.
+
+\topic{The exact score curves}
+A common witness for the three bounds attains the minimum at every weight by nonnegative combination. Conversely equality with that combination at any interior weight requires all three bounds to be tight.\hfill$\square$\par
+\smallskip\noindent The curves in the two archives are
+\begin{align*}
+ C_{\rm S}(\lambda)&=\frac{-288978+312985\lambda}{579072},
+ & I_{\rm S}(\lambda)&=\frac{-511+431\lambda}{768},\\
+ C_{\rm O}(\lambda)&=\frac{285102+219678\lambda}{832614},
+ & I_{\rm O}(\lambda)&=\frac{618+479\lambda}{1812}.
+\end{align*}
+Here $C=C^{\rm perm}=C^{\rm split}$ denotes balance and $I$ denotes one injection. The dates within each arm obey chronology. At $\lambda_*=288978/312985$ the first value is zero. It is strictly positive only above the exact threshold. Rounding to $92.33\%$ slightly exceeds that threshold.
+
+The one-round S value at $\lambda_*$ is about $-14.72$ points on the scale of 100. Even its maximum over weights is $-5/48$ at $\lambda=1$. Thus no scoring weight in the stated range forces a positive score under adverse choice of 768 of 1,131 controls. This comparison changes who contributes. The other controls receive no weight.
+
+When the actual within-animal links are fixed, one adverse control subset still gives an optimized mean-rule score of $-153/1536$. The minimum rule has its own optimum $-371/768$. These two numbers cannot be interpolated on a common plan. The two price certificates have no simultaneously tight column for mutant row 5845.
+
+\topic{Random selection is different}
+Fix both permutations first. If a random subset of size $n$ includes each control with probability $n/m$, even rematching after selection gives expected mass $(n/m)/n=1/m$ per control. Its average table therefore satisfies the balanced margins. Its expected score is bounded below by the balanced minimum, regardless of dependence among inclusions. This gives no guarantee for each realized subset.

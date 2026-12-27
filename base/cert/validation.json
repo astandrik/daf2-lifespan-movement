@@ -1,0 +1,28 @@
+{
+  "aligned": {
+    "defective": 129,
+    "designs": 88,
+    "max_n": 7,
+    "monotone_rules": 175,
+    "sharp_equalities": 15400
+  },
+  "bound": {
+    "defective": 129,
+    "designs": 88,
+    "max_n": 7,
+    "monotone_rules": 175,
+    "sharp_equalities": 15400
+  },
+  "explicit_lp": 35,
+  "networks": {
+    "chronological": 72,
+    "unrestricted": 160
+  },
+  "nonprefix": {
+    "fractional": "-5/6",
+    "integer": "-2/3",
+    "linkages": 2
+  },
+  "step": 192,
+  "weighted_rectangles": 200
+}

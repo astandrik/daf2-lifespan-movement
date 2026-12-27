@@ -1,0 +1,45 @@
+\page{A certificate for the reference score}\label{sec:rect}
+We now return to $A(i,j)=\min(i,j)$. With the links within arms
+fixed, only four counts are needed to certify a lower bound. A feasible cross-arm table with the same score certifies equality.
+
+All vector comparisons below act on both coordinates. For $a\le b$ set
+\[
+ U(a)=\{x:x\ge a\},\quad H(b)=\{y:y<G(b)\},\quad
+ J(a,b)=\{y:y<G(a),\ G(y)\le b\}.
+\]
+The strict inequalities in $H$ and $J$ exclude losses at equality.
+Write $G$ for the two coordinate maps together.
+
+\begin{proposition}[Four rectangles]\label{prop:corners}
+On finite supports with arbitrary probability weights,
+\begin{equation}\label{eq:corners}
+ B=\max_{a\le b}\big\{P(U(a))+P(U(b))+Q(J(a,b))+Q(H(b))-3\big\}.
+\end{equation}
+It suffices to use corners from the product of the coordinate supports of $P$. A corner need not be an observed row.
+\end{proposition}
+\begin{proof}
+The functions $u=\ind_{U(a)}+\ind_{U(b)}-1$ and
+$v=\ind_J+\ind_{H(b)}-2$ satisfy $u(x)+v(y)\le c(x,y)$.
+Indeed, on $U(a)$ the set $J$ precludes a loss. On $U(b)$ it forces a win and $H(b)$ precludes a loss. Outside $U(a)$ the bound is automatic. This proves one direction.
+
+Choose optimal integral potentials (Appendix~\ref{app:dual}), remove zero masses, and set $u(x)=\min_y[c(x,y)-v(y)]$. Its range has length at most two. Transfer a constant to $v$ so $\max u=1$. Take $a,b$ as the respective coordinatewise minima on the nonempty sets $\{u\ge0\}$ and $\{u=1\}$. The displayed candidate for $u$ now dominates the old row potential.
+
+For every column $v\le0$. It is at most $-1$ if any nonnegative row loses or any top row fails to win. The first event means $y_k\ge G_k(a_k)$ for some $k$ and the second means $G_k(y_k)>b_k$ for some $k$. The minimizing coordinate is attained even if the two minima come from different rows. This union is $J^c$. A loss on a top row, precisely $H(b)^c$, forces $v\le-2$. The displayed candidate also dominates $v$, proving equality.
+\end{proof}
+
+\subpage{Exactly which links matter}\label{sec:extrema}
+With fixed univariate marginals every upper or lower rectangle probability increases weakly with concordance. All four terms in~\eqref{eq:corners} have positive coefficients. It follows directly, or by Theorem~\ref{th:drop}, that more concordant links in either or both arms cannot decrease $B$.
+
+\topic{Three linkages}
+Equal ranks maximize $B$ in both arms. Whenever any ordered linkage exists, equal ranks obey $V\le T$ by stochastic order. Without that restriction opposite ranks minimize $B$. With the restriction, use the least concordant ordered coupling of Arnold, Molchanov and Ziegel~\cite{amz} and Nutz and Wang~\cite{nutz}. For equal weights, process deaths in increasing order, taking the largest remaining $V\le T$ each time.
+
+To see the last rule, take the earliest remaining death. If it uses an earlier $V$ than the latest eligible one, exchange the two movement dates. Both pairs remain legal, and the exchange weakly decreases the joint CDF. With divisible masses, exchange as much as possible and exhaust an entry before continuing. The finite greedy output is therefore no more concordant than any starting linkage. The same operation can be performed separately in each known block. The resulting joint laws are pooled \emph{before} comparing arms.
+
+The links in the two arms vary over compact convex polytopes. Formula~\eqref{eq:corners} is continuous on their common product grid. Hence every intermediate value between the two extrema is attained when mass splitting is allowed. For permutations alone there may be gaps.
+
+\topic{Counting wins without the loss penalty}
+Define $W_0$ as the minimum fraction of double wins. Then
+\begin{equation}\label{eq:win}
+ W_0=\max_a [P(U(a))+Q\{G(y)\le a\}-1]_+ .
+\end{equation}
+Indeed, apply the binary deficiency formula to any set of rows and take their coordinatewise minima. Their common winning columns remain unchanged on extending the rows to the whole upper rectangle. The same extremal links work for $W_0$. Its minimizing table can differ from the one for $B$.

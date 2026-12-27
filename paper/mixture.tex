@@ -1,0 +1,42 @@
+\page{Can one gain compensate for a loss?}\label{sec:comp}
+The choice of score has observable consequences on these very lists. Hold all opposite-arm records together. In the other arm compare three links, moving from the least concordant chronological link through the original records to equal ranks. In all four comparisons in Table~\ref{tab:alt}, using the mean of the two signs gives a \emph{lower} guarantee on the original records than at either extreme. These comparisons rule out the two-extreme shortcut without locating the global minimum. Opposite ranks violate $V\le T$ on 248 mutant and 231 control pairs in O, and 231 and 435 in S. Proposition~\ref{prop:aligned} does not apply to these lists.
+
+\tagtable{alt}{Changing one arm while holding the other fixed}
+{\tbl\begin{tabular}{llrrrrrr}\toprule
+ & &\multicolumn{3}{c}{Minimum rule}&\multicolumn{3}{c}{Mean rule}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+ & Arm & Least & Actual & Equal & Least & Actual & Equal\\\midrule
+\rows{aggregation}
+\bottomrule\end{tabular}\par}
+\smallskip
+{\small\noindent Entries are $100$ times the minimized score. $X$ denotes mutants, $Y$ controls. The mean is taken within a match before minimizing over a single joint table.}
+
+\topic{A continuous family of rules}
+In an exploratory follow-up we put weight $\lambda\in[0,1]$ on the mean and $1-\lambda$ on the minimum. The cell score becomes
+\begin{equation}\label{eq:mix}
+ c_\lambda=\min(s_T,s_V)+\tfrac{\lambda}{2}|s_T-s_V|.
+\end{equation}
+A full disagreement scores $-1+\lambda$. A win and a tie earn $\lambda/2$. The defect~\eqref{eq:defect} is $\lambda$, since the cell discrepancy is $\lambda(1-\max(i,j))/2$.
+
+\panel{mixture}{How the rule changes the guarantee}{Each solid line uses complete paired records. Each dashed line gives the minimum over completely free links, including links that violate chronology. Markers on the zero line locate the two sign changes for Statzer.}
+
+\subpage{An exact change of sign}\label{sec:path}
+The observed-link value is a minimum of affine functions of $\lambda$. Its slopes are nonnegative. In O it stays positive throughout. In S it is zero at
+\begin{equation}\label{eq:root}
+ \lambda_{\rm rec}=\frac{36942}{44183}\simeq 0.83611.
+\end{equation}
+A change in the scoring rule alone therefore turns a negative guarantee into a positive one on the same records. This is a sensitivity parameter, with no interpretation as a proportion of worms. At the mean rule, the individual scalar minima already force a positive S score of at least $24007/579072$ for \emph{every} linkage. That average can be positive even when a large loss is more frequent than a simultaneous gain.
+
+\tagtable{pieces}{Affine pieces of the guarantee with the recorded links}
+{\tbl\begin{tabular}{llrr}\toprule
+ & Weight interval & Intercept & Slope\\ \midrule
+\rows{pieces}
+\bottomrule\end{tabular}\par}
+\smallskip
+{\small\noindent Unscaled scores. Each interval has one common feasible plan attaining both ends. At each knot feasible dual prices certify equality. Interpolation then covers every real weight in the interval.}
+
+\topic{Completely free links}
+On these data opposite ranks attain $b_T+b_V-1$. Thus every slack in the lower bound~\eqref{eq:squeeze} vanishes on that plan, including both scalar slacks. One table minimizes both rules. Appendix~\ref{app:free} gives a general argument. Thus the dashed lines in Figure~\ref{fig:mixture} are exactly straight. In S the corresponding zero is $531058/555065\simeq0.95675$. Above this weight even the unrestricted lower bound is positive. Respecting chronology gives a sharper answer, derived below.
+
+\topic{Why the distinction matters}
+The guarantee with recorded S links at $\lambda=1$ is $+5.00$ points. Under the minimum rule it is $-28.83$ points, even though the minimum double-win share is $16.97\%$. These three numbers answer different questions about the same dates. A favorable answer under the mean rule cannot establish that both endpoints improve in the same comparison.
