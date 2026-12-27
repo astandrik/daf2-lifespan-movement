@@ -2,7 +2,7 @@
 
 Research software for Anton Standrik, *What paired dates tell us about lifespan and movement in daf-2 worms*.
 
-[Manuscript source](paper/paper.tex) · [Software DOI](https://doi.org/10.5281/zenodo.25696474) · [Reproduction guide](REPRODUCE.md) · [AI disclosure](NOTICE.md)
+[Preprint](https://www.alphaxiv.org/abs/2612.daf2-lifespan-movement) · [Article DOI](https://doi.org/10.83249/rs6d-c253) · [Software DOI](https://doi.org/10.5281/zenodo.25696474) · [Reproduction guide](REPRODUCE.md) · [AI disclosure](NOTICE.md)
 
 How much does a comparison of lifespan and movement depend on which dates belong to the same animal? This repository gives exact bounds, assignments keyed by public source rows, independent checks and a seven-record counterexample. It uses complete records from two published comparisons of daf-2(e1368) and wild-type worms. It keeps the studies separate.
 
